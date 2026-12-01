@@ -1,3 +1,10 @@
+## [2.6.3](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.6.2...v2.6.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update terraform github.com/miquido/terraform-docker-host to v2.5.0 ([1605fb6](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/1605fb6e572d31cdf6e2353e52b2a0c1c9c66ec5))
+
 ## [2.6.2](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.6.1...v2.6.2) (2026-11-26)
 
 
