@@ -1,3 +1,10 @@
+# [2.7.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.6.3...v2.7.0) (2026-12-21)
+
+
+### Features
+
+* traefik_access_log and web_ingress_cidr_blocks ([a55db87](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/a55db87a02a3043e180fbbce5176b5c345097ecf))
+
 ## [2.6.3](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.6.2...v2.6.3) (2026-12-01)
 
 
