@@ -100,6 +100,7 @@ module "docker_host" {
     PGHOST                  = "/var/run/postgresql"
   }
 
+  traefik_access_log     = var.traefik_access_log
   enable_traefik_metrics = local.cloudwatch_enabled
   extra_write_files      = local.cloudwatch_enabled ? local.cloudwatch_write_files : []
   extra_compose_services = local.cloudwatch_enabled ? local.cloudwatch_agent_service : ""
@@ -121,14 +122,14 @@ resource "aws_security_group" "main" {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.web_ingress_cidr_blocks
   }
 
   ingress {
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.web_ingress_cidr_blocks
   }
 
   dynamic "ingress" {
