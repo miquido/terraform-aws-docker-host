@@ -121,6 +121,18 @@ variable "enable_metrics" {
   default     = true
 }
 
+variable "web_ingress_cidr_blocks" {
+  description = "CIDR blocks allowed to reach ports 80 and 443 (Traefik). Default is the whole internet; restrict it for an internal-only service. The ACME DNS challenge does not need the ports open."
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "traefik_access_log" {
+  description = "Enable the Traefik access log (JSON, one line per request, including the client address) on stdout. With enable_metrics it is shipped to CloudWatch Logs together with the other container logs. Traefik is the only place that sees the real client IP, so this is the only record of who called a service."
+  type        = bool
+  default     = false
+}
+
 variable "enable_registry" {
   description = "Run a docker registry on the host (registry.<domain>) instead of ECR, protected with basic auth. Credentials are generated unless registry_username/registry_password/registry_htpasswd are given; read them from the registry_* outputs."
   type        = bool
