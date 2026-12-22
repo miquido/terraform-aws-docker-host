@@ -116,7 +116,7 @@ module "docker_host" {
 | <a name="input_oidc_audience"></a> [oidc\_audience](#input\_oidc\_audience) | Expected OIDC audience for docker-compose-runner | `string` | n/a | yes |
 | <a name="input_oidc_expected_subs"></a> [oidc\_expected\_subs](#input\_oidc\_expected\_subs) | List of expected OIDC subjects for docker-compose-runner | `list(string)` | n/a | yes |
 | <a name="input_oidc_jwks_url"></a> [oidc\_jwks\_url](#input\_oidc\_jwks\_url) | JWKS URL for docker-compose-runner OIDC authentication | `string` | n/a | yes |
-| <a name="input_postgres_ingress_cidr_blocks"></a> [postgres\_ingress\_cidr\_blocks](#input\_postgres\_ingress\_cidr\_blocks) | CIDR blocks allowed to reach port 5432 (Traefik's TLS-routed Postgres entrypoint). Set to [] when no Postgres is published through Traefik. | `list(string)` | <pre>[<br/>  "0.0.0.0/0"<br/>]</pre> | no |
+| <a name="input_postgres_ingress_cidr_blocks"></a> [postgres\_ingress\_cidr\_blocks](#input\_postgres\_ingress\_cidr\_blocks) | CIDR blocks allowed to reach port 5432 (Traefik's TLS-routed Postgres entrypoint). Closed by default; open it only for the networks that need a Postgres published through Traefik. | `list(string)` | `[]` | no |
 | <a name="input_project"></a> [project](#input\_project) | n/a | `string` | n/a | yes |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | n/a | yes |
 | <a name="input_registry_htpasswd"></a> [registry\_htpasswd](#input\_registry\_htpasswd) | Override: htpasswd entries (bcrypt, comma-separated) for the built-in registry. Default: one entry for registry\_username with a generated password. | `string` | `""` | no |

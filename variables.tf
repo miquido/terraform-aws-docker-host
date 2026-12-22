@@ -166,9 +166,9 @@ variable "create_apex_record" {
 }
 
 variable "postgres_ingress_cidr_blocks" {
-  description = "CIDR blocks allowed to reach port 5432 (Traefik's TLS-routed Postgres entrypoint). Set to [] when no Postgres is published through Traefik."
+  description = "CIDR blocks allowed to reach port 5432 (Traefik's TLS-routed Postgres entrypoint). Closed by default; open it only for the networks that need a Postgres published through Traefik."
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+  default     = []
 }
 
 variable "enable_ebs_snapshots" {
