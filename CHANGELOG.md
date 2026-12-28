@@ -1,3 +1,10 @@
+# [2.8.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.7.0...v2.8.0) (2026-12-28)
+
+
+### Features
+
+* the healthcheck intervals of the host services are inputs ([d558bd9](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/d558bd958f68d56881f46ff0118aacf5441a681e))
+
 # [2.7.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.6.3...v2.7.0) (2026-12-21)
 
 
