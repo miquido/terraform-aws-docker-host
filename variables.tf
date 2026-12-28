@@ -213,6 +213,18 @@ variable "enable_autoheal" {
   default     = true
 }
 
+variable "ecr_login_healthcheck_interval" {
+  description = "Interval of the healthcheck of the ecr-login service after the start (it only gates docker-compose-runner; the token is refreshed every 6 h by the loop in the service). During the start it is checked every 2 s. Every check is a docker exec (about 150 ms of CPU)."
+  type        = string
+  default     = "1h"
+}
+
+variable "service_healthcheck_interval" {
+  description = "Interval of the image healthchecks of ofelia and autoheal (the test commands are the images' own). Every check is a docker exec (about 150 ms of CPU)."
+  type        = string
+  default     = "1m"
+}
+
 variable "swap_size_gb" {
   description = "Size in GB of a swap file on the root volume, created at first boot. 0 disables it. Only a new instance gets it (user_data is not re-applied to an existing one)."
   type        = number

@@ -54,7 +54,7 @@ module "docker_host" {
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_docker_host"></a> [docker\_host](#module\_docker\_host) | git::https://github.com/miquido/terraform-docker-host.git | v2.5.0 |
+| <a name="module_docker_host"></a> [docker\_host](#module\_docker\_host) | git::https://github.com/miquido/terraform-docker-host.git | v2.6.0 |
 
 ## Resources
 
@@ -105,6 +105,7 @@ module "docker_host" {
 | <a name="input_domain"></a> [domain](#input\_domain) | Base domain (e.g. dmc.example.com). Wildcard cert will be issued for *.domain. | `string` | n/a | yes |
 | <a name="input_ebs_snapshot_retention_count"></a> [ebs\_snapshot\_retention\_count](#input\_ebs\_snapshot\_retention\_count) | Number of daily data volume snapshots to keep. | `number` | `14` | no |
 | <a name="input_ebs_snapshot_time"></a> [ebs\_snapshot\_time](#input\_ebs\_snapshot\_time) | UTC time (HH:MM) of the daily data volume snapshot. | `string` | `"23:45"` | no |
+| <a name="input_ecr_login_healthcheck_interval"></a> [ecr\_login\_healthcheck\_interval](#input\_ecr\_login\_healthcheck\_interval) | Interval of the healthcheck of the ecr-login service after the start (it only gates docker-compose-runner; the token is refreshed every 6 h by the loop in the service). During the start it is checked every 2 s. Every check is a docker exec (about 150 ms of CPU). | `string` | `"1h"` | no |
 | <a name="input_ecr_registry_url"></a> [ecr\_registry\_url](#input\_ecr\_registry\_url) | ECR registry URL (e.g. 123456789.dkr.ecr.us-east-1.amazonaws.com). Leave empty to skip ECR setup. | `string` | `""` | no |
 | <a name="input_enable_autoheal"></a> [enable\_autoheal](#input\_enable\_autoheal) | Run willfarrell/autoheal (multi-arch, runs on Graviton), which restarts containers that Docker reports as `unhealthy`. Opt-in per container: only those with the label `autoheal=true` and a HEALTHCHECK are touched, so enabling it changes nothing until a project labels a container. It mounts the Docker socket, like the runner. | `bool` | `true` | no |
 | <a name="input_enable_ebs_snapshots"></a> [enable\_ebs\_snapshots](#input\_enable\_ebs\_snapshots) | Take daily EBS snapshots of the data volume with Data Lifecycle Manager. | `bool` | `true` | no |
@@ -124,6 +125,7 @@ module "docker_host" {
 | <a name="input_registry_username"></a> [registry\_username](#input\_registry\_username) | Override: user of the built-in registry (and the one the host logs in with). Default: ci. | `string` | `""` | no |
 | <a name="input_root_volume_size"></a> [root\_volume\_size](#input\_root\_volume\_size) | n/a | `number` | `20` | no |
 | <a name="input_route53_zone_id"></a> [route53\_zone\_id](#input\_route53\_zone\_id) | Route53 hosted zone ID for the domain | `string` | n/a | yes |
+| <a name="input_service_healthcheck_interval"></a> [service\_healthcheck\_interval](#input\_service\_healthcheck\_interval) | Interval of the image healthchecks of ofelia and autoheal (the test commands are the images' own). Every check is a docker exec (about 150 ms of CPU). | `string` | `"1m"` | no |
 | <a name="input_ssh_ip_range"></a> [ssh\_ip\_range](#input\_ssh\_ip\_range) | CIDR allowed SSH access | `string` | n/a | yes |
 | <a name="input_ssh_public_keys"></a> [ssh\_public\_keys](#input\_ssh\_public\_keys) | List of SSH public keys added to the ubuntu user's authorized\_keys on the EC2 instance. | `list(string)` | `[]` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | n/a | `string` | n/a | yes |
