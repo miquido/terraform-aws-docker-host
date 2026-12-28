@@ -69,7 +69,7 @@ locals {
 }
 
 module "docker_host" {
-  source = "git::https://github.com/miquido/terraform-docker-host.git?ref=v2.5.0"
+  source = "git::https://github.com/miquido/terraform-docker-host.git?ref=v2.6.0"
 
   vm_user      = "ubuntu"
   block_device = "/dev/xvdf"
@@ -80,20 +80,22 @@ module "docker_host" {
   dns_challenge_env = {
     AWS_REGION = var.region
   }
-  oidc_jwks_url               = var.oidc_jwks_url
-  oidc_audience               = var.oidc_audience
-  oidc_expected_subs          = var.oidc_expected_subs
-  ip_allowlist                = var.ip_allowlist
-  docker_compose_runner_image = var.docker_compose_runner_image
-  registry_url                = var.ecr_registry_url
-  enable_registry             = var.enable_registry
-  registry_htpasswd           = local.registry_htpasswd
-  registry_username           = local.registry_username
-  registry_password           = local.registry_password
-  use_ecr_credential_helper   = var.ecr_registry_url != ""
-  docker_prune_schedule       = var.docker_prune_schedule
-  enable_autoheal             = var.enable_autoheal
-  ssh_public_keys             = var.ssh_public_keys
+  oidc_jwks_url                  = var.oidc_jwks_url
+  oidc_audience                  = var.oidc_audience
+  oidc_expected_subs             = var.oidc_expected_subs
+  ip_allowlist                   = var.ip_allowlist
+  docker_compose_runner_image    = var.docker_compose_runner_image
+  registry_url                   = var.ecr_registry_url
+  enable_registry                = var.enable_registry
+  registry_htpasswd              = local.registry_htpasswd
+  registry_username              = local.registry_username
+  registry_password              = local.registry_password
+  use_ecr_credential_helper      = var.ecr_registry_url != ""
+  docker_prune_schedule          = var.docker_prune_schedule
+  enable_autoheal                = var.enable_autoheal
+  ecr_login_healthcheck_interval = var.ecr_login_healthcheck_interval
+  service_healthcheck_interval   = var.service_healthcheck_interval
+  ssh_public_keys                = var.ssh_public_keys
   walg_env_vars = {
     AWS_REGION              = var.region
     WALG_COMPRESSION_METHOD = "lz4"
