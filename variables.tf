@@ -260,3 +260,9 @@ variable "walg_replication_destination_bucket_arn" {
     error_message = "walg_replication_destination_bucket_arn must be a bucket ARN like arn:aws:s3:::my-bucket."
   }
 }
+
+variable "patch_window_schedule" {
+  description = "SSM maintenance window (cron or rate expression, time zone Europe/Warsaw) in which AWS-RunPatchBaseline installs the OS updates and reboots the host only if one needs it (a new kernel). unattended-upgrades of the Ubuntu image already installs the security updates daily but never reboots. Null (default) creates no window."
+  type        = string
+  default     = null
+}
