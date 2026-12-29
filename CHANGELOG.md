@@ -1,3 +1,10 @@
+# [2.9.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.8.0...v2.9.0) (2026-12-29)
+
+
+### Features
+
+* web_ingress_prefix_list_ids and web_http_enabled for the security group ([abd7012](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/abd7012e95e782ef2587196dcb66086c3ff0eb7a))
+
 # [2.8.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.7.0...v2.8.0) (2026-12-28)
 
 
