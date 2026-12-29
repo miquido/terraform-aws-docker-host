@@ -1,3 +1,10 @@
+# [2.11.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.10.0...v2.11.0) (2026-12-29)
+
+
+### Features
+
+* patch_window_schedule, an SSM maintenance window that patches the host and reboots it only if needed ([eb9979c](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/eb9979cdd589ee3a03141d12a259d26ad73f5d52))
+
 # [2.10.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.9.0...v2.10.0) (2026-12-29)
 
 
