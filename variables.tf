@@ -122,9 +122,21 @@ variable "enable_metrics" {
 }
 
 variable "web_ingress_cidr_blocks" {
-  description = "CIDR blocks allowed to reach ports 80 and 443 (Traefik). Default is the whole internet; restrict it for an internal-only service. The ACME DNS challenge does not need the ports open."
+  description = "CIDR blocks allowed to reach ports 80 and 443 (Traefik). Default is the whole internet; restrict it for an internal-only service, or set it to [] and use web_ingress_prefix_list_ids. The ACME DNS challenge does not need the ports open."
   type        = list(string)
   default     = ["0.0.0.0/0"]
+}
+
+variable "web_ingress_prefix_list_ids" {
+  description = "Managed prefix lists allowed to reach the web ports, next to web_ingress_cidr_blocks. Typical use behind CloudFront: set web_ingress_cidr_blocks = [] and pass the id of the AWS-managed list com.amazonaws.global.cloudfront.origin-facing, so nothing is open to the internet. That list has about 55 entries and counts as that many rules per port, which fits the default quota of 60 rules per security group for ONE port only: also set web_http_enabled = false, or raise the quota. The list covers every CloudFront distribution, so keep checking a secret header in Traefik."
+  type        = list(string)
+  default     = []
+}
+
+variable "web_http_enabled" {
+  description = "Open port 80 (Traefik, plain HTTP) as well as 443. The ACME DNS challenge and an https-only CloudFront origin do not need it."
+  type        = bool
+  default     = true
 }
 
 variable "traefik_access_log" {
