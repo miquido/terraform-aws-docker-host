@@ -113,11 +113,14 @@ resource "aws_security_group" "main" {
   name   = "${var.project}-${var.environment}-docker-host"
   vpc_id = data.aws_subnet.selected.vpc_id
 
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.ssh_ip_range]
+  dynamic "ingress" {
+    for_each = var.ssh_ip_range == null ? [] : [var.ssh_ip_range]
+    content {
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
 
   dynamic "ingress" {

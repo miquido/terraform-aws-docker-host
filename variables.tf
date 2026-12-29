@@ -41,8 +41,9 @@ variable "data_volume_size" {
 }
 
 variable "ssh_ip_range" {
-  description = "CIDR allowed SSH access"
+  description = "CIDR allowed SSH access. Null opens no SSH port at all (use SSM Session Manager)."
   type        = string
+  default     = null
 }
 
 variable "domain" {
