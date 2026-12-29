@@ -69,7 +69,7 @@ locals {
 }
 
 module "docker_host" {
-  source = "git::https://github.com/miquido/terraform-docker-host.git?ref=v2.6.0"
+  source = "git::https://github.com/miquido/terraform-docker-host.git?ref=v2.7.0"
 
   vm_user      = "ubuntu"
   block_device = "/dev/xvdf"
@@ -103,10 +103,26 @@ module "docker_host" {
   }
 
   traefik_access_log     = var.traefik_access_log
+  traefik_trusted_ips    = local.traefik_trusted_ips
+  traefik_rate_limit     = var.traefik_rate_limit
   enable_traefik_metrics = local.cloudwatch_enabled
   extra_write_files      = local.cloudwatch_enabled ? local.cloudwatch_write_files : []
   extra_compose_services = local.cloudwatch_enabled ? local.cloudwatch_agent_service : ""
   extra_runcmd           = var.swap_size_gb > 0 ? [local.swap_runcmd] : []
+}
+
+# The proxies Traefik trusts for X-Forwarded-*: the ones listed, plus the ranges of the managed prefix lists of web_ingress_prefix_list_ids
+# when trust_prefix_list_ranges is set (CloudFront: com.amazonaws.global.cloudfront.origin-facing).
+data "aws_ec2_managed_prefix_list" "web_ingress" {
+  for_each = var.trust_prefix_list_ranges ? toset(var.web_ingress_prefix_list_ids) : toset([])
+  id       = each.value
+}
+
+locals {
+  traefik_trusted_ips = distinct(concat(
+    var.traefik_trusted_ips,
+    flatten([for pl in data.aws_ec2_managed_prefix_list.web_ingress : [for e in pl.entries : e.cidr]]),
+  ))
 }
 
 resource "aws_security_group" "main" {
