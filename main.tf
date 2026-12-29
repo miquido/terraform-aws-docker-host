@@ -120,18 +120,23 @@ resource "aws_security_group" "main" {
     cidr_blocks = [var.ssh_ip_range]
   }
 
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = var.web_ingress_cidr_blocks
+  dynamic "ingress" {
+    for_each = var.web_http_enabled ? [80] : []
+    content {
+      from_port       = ingress.value
+      to_port         = ingress.value
+      protocol        = "tcp"
+      cidr_blocks     = var.web_ingress_cidr_blocks
+      prefix_list_ids = var.web_ingress_prefix_list_ids
+    }
   }
 
   ingress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = var.web_ingress_cidr_blocks
+    from_port       = 443
+    to_port         = 443
+    protocol        = "tcp"
+    cidr_blocks     = var.web_ingress_cidr_blocks
+    prefix_list_ids = var.web_ingress_prefix_list_ids
   }
 
   dynamic "ingress" {
