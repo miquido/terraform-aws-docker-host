@@ -140,6 +140,29 @@ variable "web_http_enabled" {
   default     = true
 }
 
+variable "traefik_trusted_ips" {
+  description = "Addresses (CIDR) of the proxies in front of Traefik whose X-Forwarded-* headers it trusts. Without trusted proxies Traefik replaces X-Forwarded-For with the address of the connection, so behind a CDN every visitor looks like the CDN."
+  type        = list(string)
+  default     = []
+}
+
+variable "trust_prefix_list_ranges" {
+  description = "Also trust the address ranges of the managed prefix lists in web_ingress_prefix_list_ids (for the CloudFront list: the whole CDN)."
+  type        = bool
+  default     = false
+}
+
+variable "traefik_rate_limit" {
+  description = "Rate limit per client address for every router (one Traefik middleware on the websecure entrypoint): average requests per period, burst, and ip_depth, the position counted from the right of X-Forwarded-For that is the client (1 = the address the last trusted proxy appended). Behind a CDN set it with traefik_trusted_ips or trust_prefix_list_ranges. Null = no limit."
+  type = object({
+    average  = number
+    burst    = number
+    period   = optional(string, "1s")
+    ip_depth = optional(number, 1)
+  })
+  default = null
+}
+
 variable "traefik_access_log" {
   description = "Enable the Traefik access log (JSON, one line per request, including the client address) on stdout. With enable_metrics it is shipped to CloudWatch Logs together with the other container logs. Traefik is the only place that sees the real client IP, so this is the only record of who called a service."
   type        = bool

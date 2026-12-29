@@ -54,7 +54,7 @@ module "docker_host" {
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_docker_host"></a> [docker\_host](#module\_docker\_host) | git::https://github.com/miquido/terraform-docker-host.git | v2.6.0 |
+| <a name="module_docker_host"></a> [docker\_host](#module\_docker\_host) | git::https://github.com/miquido/terraform-docker-host.git | v2.7.0 |
 
 ## Resources
 
@@ -136,6 +136,9 @@ module "docker_host" {
 | <a name="input_swap_size_gb"></a> [swap\_size\_gb](#input\_swap\_size\_gb) | Size in GB of a swap file on the root volume, created at first boot. 0 disables it. Only a new instance gets it (user\_data is not re-applied to an existing one). | `number` | `2` | no |
 | <a name="input_swappiness"></a> [swappiness](#input\_swappiness) | vm.swappiness when swap\_size\_gb is set. A low value keeps the hot working set in RAM and moves only cold pages out. | `number` | `20` | no |
 | <a name="input_traefik_access_log"></a> [traefik\_access\_log](#input\_traefik\_access\_log) | Enable the Traefik access log (JSON, one line per request, including the client address) on stdout. With enable\_metrics it is shipped to CloudWatch Logs together with the other container logs. Traefik is the only place that sees the real client IP, so this is the only record of who called a service. | `bool` | `false` | no |
+| <a name="input_traefik_rate_limit"></a> [traefik\_rate\_limit](#input\_traefik\_rate\_limit) | Rate limit per client address for every router (one Traefik middleware on the websecure entrypoint): average requests per period, burst, and ip\_depth, the position counted from the right of X-Forwarded-For that is the client (1 = the address the last trusted proxy appended). Behind a CDN set it with traefik\_trusted\_ips or trust\_prefix\_list\_ranges. Null = no limit. | <pre>object({<br/>    average  = number<br/>    burst    = number<br/>    period   = optional(string, "1s")<br/>    ip_depth = optional(number, 1)<br/>  })</pre> | `null` | no |
+| <a name="input_traefik_trusted_ips"></a> [traefik\_trusted\_ips](#input\_traefik\_trusted\_ips) | Addresses (CIDR) of the proxies in front of Traefik whose X-Forwarded-* headers it trusts. Without trusted proxies Traefik replaces X-Forwarded-For with the address of the connection, so behind a CDN every visitor looks like the CDN. | `list(string)` | `[]` | no |
+| <a name="input_trust_prefix_list_ranges"></a> [trust\_prefix\_list\_ranges](#input\_trust\_prefix\_list\_ranges) | Also trust the address ranges of the managed prefix lists in web\_ingress\_prefix\_list\_ids (for the CloudFront list: the whole CDN). | `bool` | `false` | no |
 | <a name="input_use_spot"></a> [use\_spot](#input\_use\_spot) | Use EC2 Spot instance (persistent, stop on interruption). Reduces cost ~70% for dev environments. | `bool` | `false` | no |
 | <a name="input_walg_backup_retention_days"></a> [walg\_backup\_retention\_days](#input\_walg\_backup\_retention\_days) | Number of days to retain WAL-G backups in S3 before automatic deletion. | `number` | `30` | no |
 | <a name="input_walg_bucket_versioning"></a> [walg\_bucket\_versioning](#input\_walg\_bucket\_versioning) | Keep object versions in the WAL-G bucket, so an overwritten or deleted backup/WAL object can be recovered for walg\_noncurrent\_version\_retention\_days. | `bool` | `true` | no |
