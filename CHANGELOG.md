@@ -1,3 +1,10 @@
+# [2.12.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.11.0...v2.12.0) (2026-12-29)
+
+
+### Features
+
+* traefik_trusted_ips, trust_prefix_list_ranges and traefik_rate_limit (docker-host v2.7.0) ([6bbd585](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/6bbd5850d1c6f7af19dd32c23c1556ba0c18f15a))
+
 # [2.11.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.10.0...v2.11.0) (2026-12-29)
 
 
