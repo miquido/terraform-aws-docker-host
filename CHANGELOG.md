@@ -1,3 +1,10 @@
+# [2.10.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.9.0...v2.10.0) (2026-12-29)
+
+
+### Features
+
+* ssh_ip_range is optional, null opens no SSH port ([982e9b9](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/commit/982e9b9184a9cee79a834b62d26e9e905741ccaa))
+
 # [2.9.0](https://gitlab.miquido.com/miquido/terraform/aws-docker-host/compare/v2.8.0...v2.9.0) (2026-12-29)
 
 
